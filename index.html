@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penn Accounts | Chartered-calibre accounting for UK small businesses</title>
+<meta name="description" content="Penn Accounts: bookkeeping, VAT, payroll, year-end accounts and Self Assessment for small and mid-sized UK businesses. IFA member firm and Xero Silver Partner, City of London.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope/index.css">
+<style>
+:root{
+  --ink:#0E1B2A; --ink-2:#16283C; --ink-3:#22384F;
+  --paper:#F5F1E8; --paper-2:#EDE6D8; --white:#FFFDF9;
+  --brass:#B4873A; --brass-2:#D4AE68; --brass-soft:#F1E4C9;
+  --muted:#5D6B78; --line:rgba(14,27,42,.12); --line-dark:rgba(255,253,249,.14);
+  --ok:#2F6B4F; --warn:#9A5B12;
+  --serif:"Fraunces Variable","Fraunces",Georgia,serif;
+  --sans:"Manrope Variable","Manrope",system-ui,-apple-system,Segoe UI,sans-serif;
+  --r:14px; --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brass);color:var(--ink);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+
+/* Type */
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--brass);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.08;font-variation-settings:"opsz" 144}
+h1{font-size:clamp(42px,6vw,76px)}
+h2{font-size:clamp(32px,4vw,50px)}
+h3{font-size:22px;line-height:1.2;font-variation-settings:"opsz" 36}
+em.it{font-style:italic;color:var(--brass)}
+.lede{font-size:18px;color:var(--muted);max-width:56ch}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-brass{background:var(--brass);color:var(--white)}
+.btn-brass:hover{background:#9F7530}
+.btn-ghost{border-color:currentColor}
+.btn-ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.on-dark .btn-ghost:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.arrow{transition:transform .2s}
+.btn:hover .arrow,.link:hover .arrow{transform:translateX(3px)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;border-bottom:1px solid var(--brass);padding-bottom:2px}
+
+/* Utility bar */
+.util{background:var(--ink);color:rgba(255,253,249,.72);font-size:13px}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
+.util a:hover{color:var(--brass-2)}
+.util-l,.util-r{display:flex;gap:22px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#5FBF8A;display:inline-block;margin-right:7px;box-shadow:0 0 0 3px rgba(95,191,138,.18)}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(245,241,232,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.wordmark{display:flex;flex-direction:column;line-height:1}
+.wordmark b{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:-.01em}
+.wordmark span{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-top:4px;font-weight:700}
+nav.main ul{display:flex;gap:30px;list-style:none}
+nav.main a{font-size:15px;font-weight:600;position:relative;padding:6px 0}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--brass);transition:width .25s}
+nav.main a:hover::after{width:100%}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:86px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 85% 10%,rgba(180,135,58,.13),transparent 60%),
+  linear-gradient(transparent 0 0);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative}
+.hero h1{margin:22px 0 24px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero-note{margin-top:22px;font-size:14px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.hero-note span{display:inline-flex;align-items:center;gap:7px}
+.tick{width:16px;height:16px;flex:none}
+
+/* Hero visual: ledger card */
+.ledger{position:relative;height:590px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -30px rgba(14,27,42,.35),0 2px 6px rgba(14,27,42,.05)}
+.ledger .c1{position:absolute;right:0;top:0;width:88%;padding:26px}
+.ledger .c2{position:absolute;left:0;bottom:0;width:60%;padding:22px;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ledger .c3{position:absolute;right:0;bottom:70px;width:36%;padding:18px;background:var(--brass-soft);border-color:rgba(180,135,58,.3)}
+.c1 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.c1 .top small{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.pill{font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(47,107,79,.12);color:var(--ok)}
+.big{font-family:var(--serif);font-size:44px;line-height:1;letter-spacing:-.02em}
+.bars{display:flex;align-items:flex-end;gap:9px;height:110px;margin:22px 0 14px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.bars i{flex:1;background:var(--paper-2);border-radius:6px 6px 0 0;transform-origin:bottom;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}
+.bars i.hi{background:var(--ink)}
+.bars i:last-child{background:var(--brass)}
+@keyframes grow{from{transform:scaleY(0)}}
+.rows{display:grid;gap:10px;font-size:14px}
+.rows div{display:flex;justify-content:space-between;color:var(--muted)}
+.rows b{color:var(--ink);font-weight:700}
+.c2 small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-2);font-weight:700}
+.c2 .d{font-family:var(--serif);font-size:28px;margin:6px 0 2px}
+.c2 p{font-size:13px;color:rgba(245,241,232,.7)}
+.count{display:flex;gap:14px;margin-top:14px}
+.count div{text-align:center}
+.count b{display:block;font-family:var(--serif);font-size:26px;font-weight:400}
+.count span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,241,232,.6)}
+.c3{font-size:13px}
+.c3 b{display:block;font-size:14px;margin-bottom:2px}
+.float{animation:float 7s ease-in-out infinite}
+.float.d2{animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* Credentials strip */
+.creds{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+.creds .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.cred{display:flex;align-items:center;gap:14px;padding:24px 20px;border-right:1px solid var(--line)}
+.cred:last-child{border-right:0}
+.cred .ic{width:42px;height:42px;border-radius:50%;background:var(--paper);display:grid;place-items:center;flex:none}
+.cred b{display:block;font-size:15px}
+.cred span{font-size:13px;color:var(--muted)}
+
+section{padding:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.sec-head h2{margin-top:16px;max-width:16ch}
+.sec-head p{max-width:44ch;color:var(--muted)}
+
+/* Services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.svc{background:var(--paper);padding:36px 32px 32px;display:flex;flex-direction:column;gap:14px;min-height:270px;position:relative;transition:background .3s}
+.svc:hover{background:var(--white)}
+.svc .num{font-family:var(--serif);font-size:14px;color:var(--brass);font-style:italic}
+.svc .si{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;background:var(--white);transition:background .3s,border-color .3s}
+.svc:hover .si{background:var(--ink);border-color:var(--ink)}
+.svc:hover .si svg{stroke:var(--brass-2)}
+.svc p{color:var(--muted);font-size:15px;flex:1}
+.svc .link{align-self:flex-start;font-size:14px}
+.svc.feature{background:var(--ink);color:var(--paper)}
+.svc.feature p{color:rgba(245,241,232,.7)}
+.svc.feature h3{font-size:28px}
+.svc.feature .si{background:var(--ink-3);border-color:var(--line-dark)}
+
+/* Tools */
+.tools{background:var(--ink);color:var(--paper)}
+.tools .sec-head p{color:rgba(245,241,232,.66)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{background:transparent;border:1px solid var(--line-dark);color:rgba(245,241,232,.8);padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px;display:flex;align-items:center;gap:9px;transition:all .2s}
+.tab:hover{border-color:var(--brass-2);color:var(--paper)}
+.tab[aria-selected="true"]{background:var(--brass);border-color:var(--brass);color:var(--white)}
+.panel{display:none;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line-dark);border-radius:20px;overflow:hidden}
+.panel.active{display:grid}
+.panel .in{padding:40px;background:var(--ink-2)}
+.panel .out{padding:40px;background:var(--paper);color:var(--ink);position:relative}
+.panel h3{font-size:30px;margin-bottom:10px}
+.panel .in > p{color:rgba(245,241,232,.66);font-size:15px;margin-bottom:28px}
+.field{margin-bottom:22px}
+.field label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:10px;color:rgba(245,241,232,.85)}
+.field label output{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--brass-2);letter-spacing:0}
+.money{display:flex;align-items:center;background:var(--ink);border:1px solid var(--line-dark);border-radius:12px;padding:0 16px;transition:border-color .2s}
+.money:focus-within{border-color:var(--brass-2)}
+.money span{color:var(--brass-2);font-weight:700}
+.money input{background:transparent;border:0;outline:0;padding:14px 10px;width:100%;font-size:18px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:var(--ink-3);outline:0;margin-top:14px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--brass);border:4px solid var(--paper);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--brass);border:4px solid var(--paper);cursor:pointer}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(245,241,232,.8);cursor:pointer;margin-bottom:14px}
+.check input{accent-color:var(--brass);width:18px;height:18px;margin-top:2px;flex:none}
+.out small.lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.verdict{font-family:var(--serif);font-size:34px;line-height:1.12;margin:10px 0 22px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.cbox{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--white)}
+.cbox.win{border-color:var(--brass);box-shadow:0 0 0 3px rgba(180,135,58,.14)}
+.cbox small{font-size:12px;font-weight:700;color:var(--muted)}
+.cbox b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;margin:4px 0}
+.cbox span{font-size:12px;color:var(--muted)}
+.breakdown{font-size:14px;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:18px}
+.breakdown div{display:flex;justify-content:space-between;color:var(--muted)}
+.breakdown b{color:var(--ink)}
+.meter{height:12px;background:var(--paper-2);border-radius:99px;overflow:hidden;margin:16px 0 8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--ink),var(--brass));border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.meter-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700}
+.status{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:800;padding:7px 12px;border-radius:99px;margin-top:6px}
+.status.ok{background:rgba(47,107,79,.12);color:var(--ok)}
+.status.warn{background:rgba(154,91,18,.12);color:var(--warn)}
+.status.bad{background:rgba(160,40,40,.1);color:#9B2C2C}
+.pay{display:grid;gap:12px;margin:8px 0 20px}
+.payrow{display:flex;align-items:center;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.payrow .cal{width:54px;text-align:center;border-radius:10px;overflow:hidden;border:1px solid var(--line);flex:none}
+.payrow .cal i{display:block;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.1em;background:var(--ink);color:var(--paper);padding:3px 0}
+.payrow .cal b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;padding:2px 0}
+.payrow div.t{flex:1;font-size:14px;color:var(--muted)}
+.payrow div.t b{display:block;color:var(--ink);font-size:15px}
+.payrow .amt{font-family:var(--serif);font-size:26px}
+.fine{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.5}
+.out .cta-mini{margin-top:20px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.step{padding-top:28px;border-top:1px solid var(--ink);position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:64px;line-height:1;color:var(--brass);display:block;margin-bottom:22px;font-weight:300}
+.step h3{margin-bottom:10px}
+.step p{color:var(--muted);font-size:15px}
+
+/* Meet Irina */
+.meet{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meet-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:22px;background:
+  linear-gradient(160deg,var(--ink-3),var(--ink));position:relative;overflow:hidden;display:grid;place-items:center}
+.portrait::after{content:"";position:absolute;inset:18px;border:1px solid rgba(212,174,104,.35);border-radius:14px}
+.portrait .mono{font-family:var(--serif);font-size:120px;color:var(--brass-2);font-style:italic;font-weight:300}
+.portrait .tag{position:absolute;left:28px;bottom:28px;right:28px;background:rgba(255,253,249,.95);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.portrait .tag b{display:block;font-size:15px}
+.portrait .tag span{font-size:12px;color:var(--muted)}
+.portrait .swap{position:absolute;top:30px;left:30px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,241,232,.5);font-weight:700;z-index:2}
+blockquote{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.3;margin:26px 0 30px;font-variation-settings:"opsz" 72}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);padding-top:26px;margin-bottom:30px}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;color:var(--ink)}
+.facts span{font-size:13px;color:var(--muted)}
+
+/* Group */
+.group-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.gcard{border-radius:var(--r);padding:32px;border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;gap:12px}
+.gcard.you{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.gcard small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--brass)}
+.gcard p{font-size:15px;color:var(--muted)}
+.gcard.you p{color:rgba(245,241,232,.7)}
+
+/* Dates */
+.dates{background:var(--paper-2)}
+.date-list{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.date{background:var(--white);border-radius:var(--r);padding:26px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.date .dd{font-family:var(--serif);font-size:44px;line-height:1}
+.date .mm{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--brass)}
+.date p{font-size:14px;color:var(--muted)}
+.date.next{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.date.next p{color:rgba(245,241,232,.7)}
+.badge{align-self:flex-start;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--brass);color:var(--white);margin-bottom:6px}
+
+/* Insights */
+.ins-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.post{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--white);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.post:hover{transform:translateY(-3px);box-shadow:0 20px 40px -25px rgba(14,27,42,.4)}
+.post .art{height:200px;background:var(--ink);position:relative;overflow:hidden}
+.post .body{padding:28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.post .meta{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.post h3{font-size:24px}
+.post p{font-size:15px;color:var(--muted)}
+.post-side{display:grid;gap:24px}
+.post.small .art{height:120px}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif);font-size:21px;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary .pm{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:transform .3s,background .3s}
+details[open] summary .pm{transform:rotate(45deg);background:var(--brass);border-color:var(--brass);color:var(--white)}
+details p{color:var(--muted);margin-top:12px;max-width:62ch}
+
+/* Closing */
+.close{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.close::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;border:1px solid rgba(212,174,104,.18);right:-200px;top:-260px}
+.close::after{content:"";position:absolute;width:480px;height:480px;border-radius:50%;border:1px solid rgba(212,174,104,.14);right:-90px;top:-150px}
+.close-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;position:relative;z-index:1}
+.close h2{font-size:clamp(38px,5vw,64px);margin:18px 0 22px}
+.close .lede{color:rgba(245,241,232,.7)}
+.close .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.form{background:var(--paper);color:var(--ink);border-radius:20px;padding:32px}
+.form h3{margin-bottom:6px}
+.form > p{color:var(--muted);font-size:14px;margin-bottom:20px}
+.form label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.form input,.form select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);margin-bottom:14px;outline:0}
+.form input:focus,.form select:focus{border-color:var(--brass)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .btn{width:100%;justify-content:center;margin-top:4px}
+.form .ok-msg{display:none;padding:14px;border-radius:10px;background:rgba(47,107,79,.12);color:var(--ok);font-weight:700;font-size:14px;margin-top:12px}
+
+/* Footer */
+footer{background:#0A1420;color:rgba(245,241,232,.66);padding:80px 0 36px;font-size:14px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px;border-bottom:1px solid var(--line-dark)}
+footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);margin-bottom:18px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer a:hover{color:var(--brass-2)}
+footer .wordmark b{color:var(--paper)}
+footer .wordmark span{color:rgba(245,241,232,.5)}
+.news{display:flex;margin-top:22px;border:1px solid var(--line-dark);border-radius:999px;overflow:hidden;max-width:360px}
+.news input{flex:1;background:transparent;border:0;outline:0;padding:12px 18px;color:var(--paper)}
+.news button{background:var(--brass);color:var(--white);border:0;padding:0 18px;font-weight:700;cursor:pointer}
+.legal{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-top:28px;font-size:12px;line-height:1.7}
+.legal nav{display:flex;gap:20px;flex-wrap:wrap}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* Responsive */
+@media (max-width:1020px){
+  nav.main,.hdr-cta{display:none}
+  .menu-btn{display:grid;place-items:center}
+  nav.main.open{display:block;position:absolute;top:78px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 24px 24px}
+  nav.main.open ul{flex-direction:column;gap:4px}
+  nav.main.open a{display:block;padding:12px 0;font-size:17px}
+  .hero-grid,.meet-grid,.close-grid,.faq-grid,.ins-grid{grid-template-columns:1fr}
+  .ledger{height:590px;max-width:560px}
+  .creds .wrap{grid-template-columns:1fr 1fr}
+  .cred:nth-child(2){border-right:0}
+  .cred:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .panel.active{grid-template-columns:1fr}
+  .date-list,.group-grid{grid-template-columns:1fr 1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .meet-grid{gap:50px}
+  .portrait{max-width:420px}
+}
+@media (max-width:640px){
+  section{padding:80px 0}
+  .util-l a:not(:first-child){display:none}
+  .util .hide-sm{display:none}
+  .svc-grid,.steps,.date-list,.group-grid,.f-grid,.compare{grid-template-columns:1fr}
+  .creds .wrap{grid-template-columns:1fr}
+  .cred{border-right:0!important;border-bottom:1px solid var(--line)}
+  .panel .in,.panel .out{padding:28px}
+  .ledger{height:auto;display:grid;gap:16px}
+  .ledger .card{position:static;width:100%}
+  .ledger .c3{display:none}
+  .facts{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .facts b{font-size:30px}
+  .form .two{grid-template-columns:1fr}
+}
+
+/* Pages */
+.page{display:none}.page.active{display:block}
+nav.main a.current::after{width:100%}
+.phead{padding:90px 0 50px}
+.phead h1{font-size:clamp(40px,5.5vw,68px);margin:18px 0 18px}
+.tcards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tcard{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 20px 40px -25px rgba(14,27,42,.4)}
+.tcard .tnum{font-family:var(--serif);font-style:italic;color:var(--brass)}
+.tcard p{color:var(--muted);font-size:15px;flex:1}
+.tcard .link{align-self:flex-start;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips a{padding:14px 22px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-weight:700;font-size:15px;transition:all .2s}
+.chips a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.teaser .portrait{aspect-ratio:1/1;max-width:380px}
+.teaser .portrait .mono{font-size:96px}
+.assume{list-style:none;display:grid;gap:8px;font-size:13px;color:rgba(245,241,232,.6);border-top:1px solid var(--line-dark);padding-top:18px}
+.assume li{padding-left:16px;position:relative}
+.assume li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--brass-2)}
+.fine a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--brass)}
+.contact-list{display:grid;gap:18px;margin-top:34px}
+.contact-list small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-2);font-weight:800;margin-bottom:2px}
+.contact-list a,.contact-list div{font-size:18px}
+@media (max-width:1020px){.tcards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="util">
+  <div class="wrap">
+    <div class="util-l">
+      <a href="#">&#9675;&nbsp; Client login</a>
+      <a href="#"><span class="dot"></span>All services running</a>
+    </div>
+    <div class="util-r">
+      <a class="hide-sm" href="mailto:hello@pennaccounts.co.uk">hello@pennaccounts.co.uk</a>
+      <a href="tel:08000737376"><b style="color:var(--paper)">0800 073 73 76</b></a>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#home" class="brand" aria-label="Penn Accounts home">
+      <span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4AE68" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 19 9l-7 12.5L5 9z"/><path d="M12 2.5V14"/><circle cx="12" cy="14" r="1.6" fill="#D4AE68"/></svg></span>
+      <span class="wordmark"><b>Penn</b><span>Accounts</span></span>
+    </a>
+    <nav class="main" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home" data-nav="home">Home</a></li>
+        <li><a href="#services" data-nav="services">Services</a></li>
+        <li><a href="#about" data-nav="about">About</a></li>
+        <li><a href="#tools" data-nav="tools">Tools</a></li>
+        <li><a href="#insights" data-nav="insights">Insights</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="btn btn-brass hdr-cta">Book a free call <span class="arrow">&rarr;</span></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ======================= HOME ======================= -->
+<div class="page" data-page="home">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Accountants for UK small businesses</span>
+      <h1>Your numbers,<br>in <em class="it">steady</em> hands.</h1>
+      <p class="lede">Personal, qualified accounting for small businesses. One accountant who knows you by name.</p>
+      <div class="ctas">
+        <a href="#contact" class="btn btn-brass">Book a free 30-minute call <span class="arrow">&rarr;</span></a>
+        <a href="#tools" class="btn btn-ghost">Explore our free tools</a>
+      </div>
+    </div>
+    <div class="ledger" aria-hidden="true">
+      <div class="card c1 float">
+        <div class="top"><small>Year-end snapshot</small><span class="pill">&#9679; Filed on time</span></div>
+        <div style="font-size:13px;color:var(--muted)">Net profit, FY 2025/26</div>
+        <div class="big">&pound;68,420</div>
+        <div class="bars">
+          <i style="height:38%;animation-delay:.05s"></i><i style="height:52%;animation-delay:.1s"></i><i style="height:45%;animation-delay:.15s"></i><i class="hi" style="height:61%;animation-delay:.2s"></i><i style="height:58%;animation-delay:.25s"></i><i class="hi" style="height:72%;animation-delay:.3s"></i><i style="height:66%;animation-delay:.35s"></i><i class="hi" style="height:80%;animation-delay:.4s"></i><i style="height:92%;animation-delay:.45s"></i>
+        </div>
+        <div class="rows"><div>VAT return (Q3)<b>Submitted &#10003;</b></div><div>Payroll, 4 staff<b>RTI sent &#10003;</b></div></div>
+      </div>
+      <div class="card c2 float d2">
+        <small>Next deadline</small>
+        <div class="d">31 January</div>
+        <p>Self Assessment &amp; payment on account</p>
+        <div class="count" id="countdown"><div><b>--</b><span>Days</span></div><div><b>--</b><span>Hrs</span></div><div><b>--</b><span>Min</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="creds">
+  <div class="wrap">
+    <div class="cred"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2A" stroke-width="1.6"><path d="M12 3 3 8l9 5 9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg></div><div><b>IFA member firm</b><span>No. 300544</span></div></div>
+    <div class="cred"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2A" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="m8.5 8.5 7 7M15.5 8.5l-7 7"/></svg></div><div><b>Xero Silver Partner</b><span>Cloud books, set up properly</span></div></div>
+    <div class="cred"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2A" stroke-width="1.6"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><div><b>City of London</b><span>13 Austin Friars, EC2</span></div></div>
+    <div class="cred"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2A" stroke-width="1.6"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="m9.6 10.6 4.8-2.4M9.6 13.4l4.8 2.4"/></svg></div><div><b>Part of Penn Group</b><span>Legal &amp; financial support</span></div></div>
+  </div>
+</div>
+
+<!-- Quick check -->
+<section class="tools on-dark" style="padding:90px 0">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:36px">
+      <div><span class="eyebrow">Free quick check</span><h2>Sole trader or <em class="it">limited company?</em></h2></div>
+      <p>Enter your profit to compare your take-home pay each way.</p>
+    </div>
+    <div class="panel active rv">
+      <div class="in">
+        <div class="field">
+          <label for="hProfit">Annual business profit <output id="hOut">&pound;100,000</output></label>
+          <div class="money"><span>&pound;</span><input id="hNum" type="text" inputmode="numeric" value="100,000" aria-label="Annual profit in pounds"></div>
+          <input type="range" id="hProfit" min="10000" max="250000" step="1000" value="100000" aria-label="Annual profit slider">
+        </div>
+        <p style="font-size:13px;color:rgba(245,241,232,.55)">2026/27 rates, England. Ltd assumes a &pound;12,570 salary, with all remaining profit paid as dividends.</p>
+      </div>
+      <div class="out" aria-live="polite">
+        <small class="lbl">Indicative result</small>
+        <div class="verdict" id="hVerdict" style="font-size:28px">&nbsp;</div>
+        <div class="compare" style="margin-bottom:10px">
+          <div class="cbox" id="hBoxSole"><small>Sole trader</small><b id="hSole">&pound;0</b><span>take-home a year</span></div>
+          <div class="cbox" id="hBoxLtd"><small>Limited company</small><b id="hLtd">&pound;0</b><span>take-home a year</span></div>
+        </div>
+        <a href="#tools" class="cta-mini link">See the full breakdown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tools cards -->
+<section style="padding:100px 0 60px">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:36px">
+      <div><span class="eyebrow">Useful tools</span><h2>Quick answers. <em class="it">Less guesswork.</em></h2></div>
+    </div>
+    <div class="tcards">
+      <a href="#tools" data-tool="t-structure" class="tcard rv"><span class="tnum">01</span><h3>Sole trader vs Ltd</h3><p>Compare your take-home pay as a sole trader and as a limited company.</p><span class="link">Open tool <span class="arrow">&rarr;</span></span></a>
+      <a href="#tools" data-tool="t-vat" class="tcard rv"><span class="tnum">02</span><h3>VAT threshold tracker</h3><p>See how close you are to &pound;90,000, and when you could go over.</p><span class="link">Open tool <span class="arrow">&rarr;</span></span></a>
+      <a href="#tools" data-tool="t-poa" class="tcard rv"><span class="tnum">03</span><h3>Payments on account</h3><p>Know what HMRC will ask for in January and July.</p><span class="link">Open tool <span class="arrow">&rarr;</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Services at a glance -->
+<section style="padding:60px 0 100px">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:30px">
+      <div><span class="eyebrow">What we look after</span><h2>Everything, <em class="it">all year</em> round.</h2></div>
+      <a href="#services" class="link">All services <span class="arrow">&rarr;</span></a>
+    </div>
+    <div class="chips rv">
+      <a href="#services">Year-end accounts</a><a href="#services">Bookkeeping</a><a href="#services">VAT returns</a><a href="#services">Payroll</a><a href="#services">Self Assessment</a><a href="#services">Business structures</a>
+    </div>
+  </div>
+</section>
+
+<!-- Irina teaser -->
+<section class="meet" style="padding:90px 0">
+  <div class="wrap meet-grid teaser">
+    <div class="portrait rv">
+      <span class="swap">Photo of Irina goes here</span><span class="mono">II</span>
+      <div class="tag"><div><b>Irina Inayat</b><span>AFA MIPA &middot; Financial Accountant</span></div></div>
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Your accountant</span>
+      <h2 style="margin:16px 0 18px">Big-firm experience. <em class="it">Small-firm</em> attention.</h2>
+      <p style="color:var(--muted);margin-bottom:28px;max-width:52ch">18+ years in accountancy and finance, including senior roles at large multinationals. Every Penn client works directly with Irina.</p>
+      <a href="#about" class="link">Meet Irina <span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Closing -->
+<section class="close on-dark" style="padding:100px 0">
+  <div class="wrap close-grid" style="align-items:center">
+    <div class="rv">
+      <span class="eyebrow">Let's talk</span>
+      <h2>Tell us what your business <em class="it">needs</em>.</h2>
+    </div>
+    <div class="rv ctas" style="justify-content:flex-end">
+      <a href="#contact" class="btn btn-brass">Book a free consultation <span class="arrow">&rarr;</span></a>
+      <a href="tel:08000737376" class="btn btn-ghost">0800 073 73 76</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ======================= SERVICES ======================= -->
+<div class="page" data-page="services">
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow">Services</span>
+    <h1>Accounts handled. <em class="it">Year round.</em></h1>
+    <p class="lede">Monthly support, so the end of the year holds no surprises.</p>
+  </div>
+</section>
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="svc-grid rv">
+      <article class="svc feature"><span class="num">01</span>
+        <div class="si"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4AE68" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3M8 17h6"/></svg></div>
+        <h3>Year-end accounts &amp; tax</h3><p>Year-end accounts and tax computations, with simple management accounts during the year.</p><a href="#contact" class="link">Get a quote <span class="arrow">&rarr;</span></a></article>
+      <article class="svc"><span class="num">02</span>
+        <div class="si"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1B2A" stroke-width="1.6" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div>
+        <h3>Business structures</h3><p>Sole trader, partnership or limited company? We'll help you choose the right one.</p><a href="#tools" data-tool="t-structure" class="link">Try the calculator <span class="arrow">&rarr;</span></a></article>
+      <article class="svc"><span class="num">03</span>
+        <div class="si"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1B2A" stroke-width="1.6" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div>
+        <h3>VAT &amp; VAT returns</h3><p>Registration, choosing a scheme, quarterly returns, and no surprise VAT bills.</p><a href="#tools" data-tool="t-vat" class="link">Check the threshold <span class="arrow">&rarr;</span></a></article>
+      <article class="svc"><span class="num">04</span>
+        <div class="si"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1B2A" stroke-width="1.6" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div>
+        <h3>Bookkeeping</h3><p>Cash books and sales and purchase ledgers, kept tidy in Xero.</p><a href="#contact" class="link">Hand it over <span class="arrow">&rarr;</span></a></article>
+      <article class="svc"><span class="num">05</span>
+        <div class="si"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1B2A" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></div>
+        <h3>Payroll</h3><p>Payslips, RTI, sick and maternity pay, and student loans.</p><a href="#contact" class="link">Run my payroll <span class="arrow">&rarr;</span></a></article>
+      <article class="svc"><span class="num">06</span>
+        <div class="si"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1B2A" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div>
+        <h3>Self Assessment</h3><p>Every allowance claimed and every deadline met, with no January panic.</p><a href="#tools" data-tool="t-poa" class="link">Payments on account <span class="arrow">&rarr;</span></a></article>
+    </div>
+    <p class="rv" style="margin-top:20px;font-size:14px;color:var(--muted)">Also available: business planning, cash-flow forecasts and projected accounts for lenders.</p>
+  </div>
+</section>
+<section class="dates" style="padding:90px 0">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:36px"><div><span class="eyebrow">Getting started</span><h2>Switching is <em class="it">easy</em>.</h2></div></div>
+    <div class="steps">
+      <div class="step rv"><h3>A free 30-minute call</h3><p>Tell us about your business. There's no obligation.</p></div>
+      <div class="step rv"><h3>A clear, fixed quote</h3><p>You'll know exactly what we'll do, and what it costs.</p></div>
+      <div class="step rv"><h3>A smooth handover</h3><p>We help you move from your old accountant and set things up with HMRC.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ======================= ABOUT ======================= -->
+<div class="page" data-page="about">
+<section class="meet" style="border-top:0">
+  <div class="wrap meet-grid">
+    <div class="portrait rv">
+      <span class="swap">Photo of Irina goes here</span><span class="mono">II</span>
+      <div class="tag"><div><b>Irina Inayat</b><span>AFA MIPA &middot; Financial Accountant</span></div>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B4873A" stroke-width="1.6"><path d="M12 3 3 8l9 5 9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg></div>
+    </div>
+    <div class="rv">
+      <span class="eyebrow">About</span>
+      <h1 style="font-size:clamp(38px,5vw,60px);margin:16px 0 0">Meet <em class="it">Irina</em>.</h1>
+      <blockquote>&ldquo;Every client works with me directly. I'm the one who keeps your books and picks up the phone.&rdquo;</blockquote>
+      <p style="color:var(--muted);margin-bottom:28px;max-width:56ch">Irina has 18+ years in accountancy and finance, including senior roles at large multinationals. She is a member of the Institute of Financial Accountants and personally manages every client's books, payroll, VAT and returns.</p>
+      <div class="facts">
+        <div><b>18+</b><span>years' experience</span></div>
+        <div><b>1:1</b><span>one accountant, start to finish</span></div>
+        <div><b>2007</b><span>Penn Accounts established</span></div>
+      </div>
+      <a href="#contact" class="btn btn-brass">Book a call with Irina <span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+<section style="padding:90px 0">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:36px"><div><span class="eyebrow">Penn Group</span><h2>One group. <em class="it">Joined-up</em> advice.</h2></div></div>
+    <div class="group-grid">
+      <div class="gcard you rv"><small>You are here</small><h3>Penn Accounts</h3><p>Accounts, tax, VAT and payroll.</p></div>
+      <div class="gcard rv"><small>Sister firm</small><h3>Penn Chambers Solicitors</h3><p>Legal support for company set-up and agreements.</p></div>
+      <div class="gcard rv"><small>Sister firms</small><h3>Financial services</h3><p>Commercial finance, mortgages and protection.</p></div>
+    </div>
+  </div>
+</section>
+<section style="padding:0 0 100px">
+  <div class="wrap faq-grid">
+    <div class="rv"><span class="eyebrow">FAQs</span><h2 style="margin-top:16px">Straight <em class="it">answers</em>.</h2></div>
+    <div class="rv">
+      <details open><summary>Do you only work with London businesses?<span class="pm">+</span></summary><p>No. Because we work in Xero, we support small businesses right across the UK.</p></details>
+      <details><summary>Do I need to use Xero?<span class="pm">+</span></summary><p>We recommend it and will set it up for you, but we can work with whatever records you have now.</p></details>
+      <details><summary>How much do you charge?<span class="pm">+</span></summary><p>After a free call you get a clear, fixed quote, with no surprise bills.</p></details>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ======================= TOOLS ======================= -->
+<div class="page" data-page="tools">
+<section class="tools on-dark" style="padding:80px 0 100px">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:34px">
+      <div><span class="eyebrow">Free planning tools</span><h1 style="font-size:clamp(38px,5vw,60px);margin-top:16px">Quick answers. <em class="it">Proper advice</em> after.</h1></div>
+      <p>Indicative figures only, calculated in your browser. Nothing is saved or sent.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Planning tools">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p-structure" id="t-structure">Sole trader vs Ltd</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-vat" id="t-vat">VAT threshold tracker</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-poa" id="t-poa">Payments on account</button>
+    </div>
+
+    <div class="panel active" role="tabpanel" id="p-structure" aria-labelledby="t-structure">
+      <div class="in">
+        <h3>Should you be a limited company?</h3>
+        <p>Compare your take-home pay as a sole trader with your take-home as a director paid a salary plus dividends.</p>
+        <div class="field">
+          <label for="profit">Annual business profit <output id="profitOut">&pound;100,000</output></label>
+          <div class="money"><span>&pound;</span><input id="profitNum" type="text" inputmode="numeric" value="100,000" aria-label="Annual profit in pounds"></div>
+          <input type="range" id="profit" min="10000" max="250000" step="1000" value="100000" aria-label="Annual profit slider">
+        </div>
+        <ul class="assume">
+          <li>2026/27, England, Wales and Northern Ireland (not Scotland)</li>
+          <li>Personal Allowance &pound;12,570, reduced by &pound;1 for every &pound;2 over &pound;100,000</li>
+          <li>Sole trader: Income Tax 20/40/45% + Class 4 NI 6% / 2%</li>
+          <li>Ltd: &pound;12,570 salary, 15% employer NI above &pound;5,000, Corporation Tax 19&ndash;25% with marginal relief, dividends 10.75 / 35.75 / 39.35% after the &pound;500 allowance</li>
+          <li>All profit is paid out in the year. Leaving profit in the company is often where a limited company comes out ahead.</li>
+          <li>No other income, pensions, student loans or associated companies</li>
+        </ul>
+      </div>
+      <div class="out" aria-live="polite">
+        <small class="lbl">Indicative result</small>
+        <div class="verdict" id="sVerdict">&nbsp;</div>
+        <div class="compare">
+          <div class="cbox" id="boxSole"><small>Sole trader</small><b id="soleTH">&pound;0</b><span>take-home a year</span></div>
+          <div class="cbox" id="boxLtd"><small>Limited company</small><b id="ltdTH">&pound;0</b><span>take-home a year</span></div>
+        </div>
+        <div class="breakdown">
+          <div>Sole trader: Income Tax<b id="soleIT">&pound;0</b></div>
+          <div>Sole trader: Class 4 NI<b id="soleNI">&pound;0</b></div>
+          <div>Ltd: Employer NI on salary<b id="erni">&pound;0</b></div>
+          <div>Ltd: Corporation Tax<b id="ct">&pound;0</b></div>
+          <div>Ltd: Dividends paid<b id="divs">&pound;0</b></div>
+          <div>Ltd: Dividend tax<b id="divTax">&pound;0</b></div>
+        </div>
+        <p class="fine">A company also has extra admin costs. This is guidance, not advice. Rules checked 12 December 2026 against GOV.UK: <a href="https://www.gov.uk/income-tax-rates" target="_blank" rel="noopener">Income Tax</a>, <a href="https://www.gov.uk/tax-on-dividends" target="_blank" rel="noopener">dividends</a>, <a href="https://www.gov.uk/corporation-tax-rates" target="_blank" rel="noopener">Corporation Tax</a>.</p>
+        <a href="#contact" class="cta-mini link">Talk it through with Irina <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-vat" aria-labelledby="t-vat">
+      <div class="in">
+        <h3>How close are you to VAT?</h3>
+        <p>You must register when taxable turnover over any rolling 12 months goes above &pound;90,000.</p>
+        <div class="field"><label for="vat12">Taxable turnover, last 12 months</label><div class="money"><span>&pound;</span><input id="vat12" type="text" inputmode="numeric" value="72,000"></div></div>
+        <div class="field"><label for="vatM">Expected sales in a typical month</label><div class="money"><span>&pound;</span><input id="vatM" type="text" inputmode="numeric" value="8,500"></div></div>
+        <label class="check"><input type="checkbox" id="vat30"> I expect more than &pound;90,000 of sales in the next 30 days alone</label>
+      </div>
+      <div class="out" aria-live="polite">
+        <small class="lbl">Rolling 12-month turnover</small>
+        <div class="verdict" id="vVerdict">&nbsp;</div>
+        <div class="meter"><i id="vMeter" style="width:0"></i></div>
+        <div class="meter-l"><span>&pound;0</span><span id="vPct">0%</span><span>&pound;90,000</span></div>
+        <div id="vStatus" class="status ok" style="margin-top:20px">&nbsp;</div>
+        <p id="vNote" style="font-size:15px;color:var(--muted);margin-top:16px"></p>
+        <p class="fine">Exempt and out-of-scope sales don't count towards the threshold. The projection assumes your older months were about average. Rules checked 12 December 2026: <a href="https://www.gov.uk/register-for-vat" target="_blank" rel="noopener">GOV.UK VAT registration</a>.</p>
+        <a href="#contact" class="cta-mini link">Plan your VAT registration <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-poa" aria-labelledby="t-poa">
+      <div class="in">
+        <h3>What will HMRC ask for, and when?</h3>
+        <p>Enter last year's Self Assessment bill to see your payments on account for 2026/27.</p>
+        <div class="field"><label for="poaBill">2025/26 bill (Income Tax + Class 4 NI)</label><div class="money"><span>&pound;</span><input id="poaBill" type="text" inputmode="numeric" value="6,400"></div></div>
+        <label class="check"><input type="checkbox" id="poa80"> 80% or more of my 2025/26 tax was collected at source (e.g. PAYE)</label>
+      </div>
+      <div class="out" aria-live="polite">
+        <small class="lbl">Payments on account, 2026/27</small>
+        <div class="verdict" id="pVerdict">&nbsp;</div>
+        <div class="pay" id="payRows">
+          <div class="payrow"><div class="cal"><i>JAN</i><b>31</b></div><div class="t"><b>1st payment, 31 Jan 2027</b>Due with any 2025/26 balancing payment</div><div class="amt" id="poa1">&pound;0</div></div>
+          <div class="payrow"><div class="cal"><i>JUL</i><b>31</b></div><div class="t"><b>2nd payment, 31 Jul 2027</b>Any balance for 2026/27 is due 31 Jan 2028</div><div class="amt" id="poa2">&pound;0</div></div>
+        </div>
+        <p class="fine">Student loan, Class 2 and Capital Gains Tax are not included in payments on account. Rules checked 12 December 2026: <a href="https://www.gov.uk/understand-self-assessment-bill/payments-on-account" target="_blank" rel="noopener">GOV.UK payments on account</a>.</p>
+        <a href="#contact" class="cta-mini link">Get your return done early <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ======================= INSIGHTS ======================= -->
+<div class="page" data-page="insights">
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow">Insights</span>
+    <h1>Plain-English <em class="it">updates</em>.</h1>
+    <p class="lede">Short, useful and only when something changes.</p>
+  </div>
+</section>
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="ins-grid">
+      <a href="#" class="post rv">
+        <div class="art"><svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="600" height="200" fill="#16283C"/><g fill="none" stroke="#D4AE68" stroke-opacity=".5"><circle cx="470" cy="100" r="60"/><circle cx="470" cy="100" r="95"/><circle cx="470" cy="100" r="130"/></g><text x="40" y="120" font-family="Georgia,serif" font-size="64" fill="#F5F1E8" font-style="italic">2025/26</text></svg></div>
+        <div class="body"><span class="meta">Self Assessment &middot; Irina Inayat</span><h3>Self Assessment 2025/26: key deadlines and payments on account</h3><span class="link" style="align-self:flex-start">Read article <span class="arrow">&rarr;</span></span></div>
+      </a>
+      <div class="post-side">
+        <a href="#" class="post small rv">
+          <div class="art"><svg viewBox="0 0 600 120" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="600" height="120" fill="#B4873A"/><g stroke="#0E1B2A" stroke-opacity=".3"><path d="M0 30h600M0 60h600M0 90h600"/></g><rect x="40" y="35" width="120" height="50" rx="6" fill="#0E1B2A"/></svg></div>
+          <div class="body"><span class="meta">Companies House &middot; 2 min read</span><h3>Companies House filing changes: what you need to know</h3></div>
+        </a>
+        <div class="post small rv" style="background:var(--ink);color:var(--paper);border-color:var(--ink)">
+          <div class="body"><span class="meta" style="color:var(--brass-2)">Newsletter</span><h3>At most twice a month.</h3>
+            <form class="news" style="max-width:none" onsubmit="event.preventDefault();this.innerHTML='<span style=&quot;padding:12px 18px;color:#D4AE68;font-weight:700&quot;>Thanks, you\'re subscribed.</span>'"><input type="email" required placeholder="Your email" aria-label="Email address"><button>Subscribe</button></form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="dates" style="padding:90px 0">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:36px"><div><span class="eyebrow">Key dates</span><h2>Never miss a <em class="it">deadline</em>.</h2></div></div>
+    <div class="date-list">
+      <div class="date next rv"><span class="badge">Next up</span><span class="mm">January 2027</span><span class="dd">31</span><p>2025/26 Self Assessment deadline and first payment on account.</p></div>
+      <div class="date rv"><span class="mm">April 2027</span><span class="dd">5</span><p>End of the 2026/27 tax year.</p></div>
+      <div class="date rv"><span class="mm">July 2027</span><span class="dd">31</span><p>Second payment on account.</p></div>
+      <div class="date rv"><span class="mm">Every quarter</span><span class="dd">1m+7d</span><p>The VAT return and payment are due one month and seven days after each VAT quarter ends.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ======================= CONTACT ======================= -->
+<div class="page" data-page="contact">
+<section class="close on-dark" style="min-height:70vh">
+  <div class="wrap close-grid">
+    <div class="rv">
+      <span class="eyebrow">Contact</span>
+      <h1 style="font-size:clamp(38px,5vw,64px);margin:18px 0 22px">Thirty minutes could <em class="it">change</em> your year.</h1>
+      <p class="lede">Book a free, no-obligation call with Irina.</p>
+      <div class="contact-list">
+        <a href="tel:08000737376"><small>Phone</small>0800 073 73 76</a>
+        <a href="mailto:hello@pennaccounts.co.uk"><small>Email</small>hello@pennaccounts.co.uk</a>
+        <div><small>Office</small>13 Austin Friars, London EC2N 2HE</div>
+      </div>
+    </div>
+    <form class="form rv" id="leadForm">
+      <h3>Request your free consultation</h3>
+      <p>Free, with no obligation.</p>
+      <div class="two">
+        <div><label for="fn">Name</label><input id="fn" required autocomplete="name"></div>
+        <div><label for="fp">Phone</label><input id="fp" type="tel" autocomplete="tel"></div>
+      </div>
+      <label for="fe">Email</label><input id="fe" type="email" required autocomplete="email">
+      <label for="fs">What do you need help with?</label>
+      <select id="fs"><option>Year-end accounts</option><option>Bookkeeping</option><option>VAT</option><option>Payroll</option><option>Self Assessment</option><option>Choosing a business structure</option><option>Switching accountant</option><option>Something else</option></select>
+      <button class="btn btn-brass" type="submit">Request my free call <span class="arrow">&rarr;</span></button>
+      <div class="ok-msg" id="okMsg">Thank you. Irina will be in touch shortly.</div>
+    </form>
+  </div>
+</section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#home" class="brand"><span class="mark" style="background:var(--ink-3)" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4AE68" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 19 9l-7 12.5L5 9z"/><path d="M12 2.5V14"/><circle cx="12" cy="14" r="1.6" fill="#D4AE68"/></svg></span><span class="wordmark"><b>Penn</b><span>Accounts</span></span></a>
+        <p style="margin-top:18px;max-width:32ch">Your numbers, in steady hands.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#insights">Insights</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Tools</h4><ul><li><a href="#tools" data-tool="t-structure">Sole trader vs Ltd</a></li><li><a href="#tools" data-tool="t-vat">VAT threshold tracker</a></li><li><a href="#tools" data-tool="t-poa">Payments on account</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="tel:08000737376">0800 073 73 76</a></li><li><a href="mailto:hello@pennaccounts.co.uk">hello@pennaccounts.co.uk</a></li><li><a href="#">Client login</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>Penn Accounts is a trading name of Penn Accounts Limited, registered in England and Wales, no. 06242360. Registered office: 13 Austin Friars, London EC2N 2HE. IFA member firm no. 300544. Part of the Penn Group of Companies.<br>&copy; <span id="yr">2026</span> Penn Accounts Limited.</p>
+      <nav aria-label="Legal"><a href="#">Small print</a><a href="#">Privacy policy</a><a href="#">Regulatory information</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const gbp = n => '£' + Math.round(n).toLocaleString('en-GB');
+  const num = s => parseFloat(String(s).replace(/[^0-9.]/g,'')) || 0;
+  const $ = id => document.getElementById(id);
+
+  /* Menu */
+  const mb=document.querySelector('.menu-btn'), nav=$('nav');
+  mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+
+  /* Reveal */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  /* Router */
+  const pages=[...document.querySelectorAll('.page')];
+  function show(){
+    let id=(location.hash||'#home').slice(1);
+    if(id==='main') return;
+    if(!pages.some(p=>p.dataset.page===id)) id='home';
+    pages.forEach(p=>p.classList.toggle('active',p.dataset.page===id));
+    document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('current',a.dataset.nav===id));
+    nav.classList.remove('open'); mb.setAttribute('aria-expanded',false);
+    window.scrollTo(0,0);
+    document.querySelectorAll('.page.active .rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')});
+  }
+  addEventListener('hashchange',show); show();
+
+  /* Tabs */
+  const tabs=[...document.querySelectorAll('.tab')];
+  function openTab(t){
+    tabs.forEach(x=>{x.setAttribute('aria-selected','false');$(x.getAttribute('aria-controls')).classList.remove('active')});
+    t.setAttribute('aria-selected','true');$(t.getAttribute('aria-controls')).classList.add('active');
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>openTab(t)));
+  document.querySelectorAll('[data-tool]').forEach(a=>a.addEventListener('click',()=>openTab($(a.dataset.tool))));
+
+  /* Countdown */
+  function cd(){
+    const now=new Date(); let t=new Date(now.getFullYear(),0,31,23,59,59);
+    if(now>t) t=new Date(now.getFullYear()+1,0,31,23,59,59);
+    const d=t-now, b=document.querySelectorAll('#countdown b');
+    b[0].textContent=Math.floor(d/864e5); b[1].textContent=Math.floor(d%864e5/36e5); b[2].textContent=Math.floor(d%36e5/6e4);
+  }
+  cd(); setInterval(cd,30000);
+
+  /* ---- Tax engine: 2026/27, England / Wales / NI ---- */
+  const PA=12570, BASIC=37700, ADD=125140;
+  const persAllow = ani => Math.max(0, PA - Math.max(0,(ani-100000)/2));
+  function incomeTaxOn(taxable){
+    let t=Math.min(taxable,BASIC)*.20;
+    if(taxable>BASIC) t+=(Math.min(taxable,ADD)-BASIC)*.40;
+    if(taxable>ADD) t+=(taxable-ADD)*.45;
+    return t;
+  }
+  function soleTrader(p){
+    const it=incomeTaxOn(Math.max(0,p-persAllow(p)));
+    const c4=Math.max(0,Math.min(p,50270)-12570)*.06 + Math.max(0,p-50270)*.02;
+    return {it, c4, take:p-it-c4};
+  }
+  function corpTax(t){
+    if(t<=0) return 0; if(t<=50000) return t*.19; if(t>=250000) return t*.25;
+    return t*.25 - (250000-t)*3/200;   // marginal relief
+  }
+  function limited(p){
+    const sal=Math.min(12570, p<=5000 ? p : 5000+(p-5000)/1.15);   // salary + employer NI never exceeds profit
+    const erNI=Math.max(0,sal-5000)*.15;          // no Employment Allowance for sole-director companies
+    const tp=Math.max(0,p-sal-erNI);
+    const ct=corpTax(tp), div=tp-ct;
+    const pa=persAllow(sal+div);
+    const salTaxable=Math.max(0,sal-pa);
+    const divTaxable=Math.max(0,div-Math.max(0,pa-sal));
+    let pos=salTaxable, rem=divTaxable, dt=0, allow=500;
+    for(const [top,rate] of [[BASIC,.1075],[ADD,.3575],[Infinity,.3935]]){
+      if(rem<=0) break;
+      const take=Math.min(Math.max(0,top-pos),rem), free=Math.min(allow,take);
+      allow-=free; dt+=(take-free)*rate; pos+=take; rem-=take;
+    }
+    const salTax=incomeTaxOn(salTaxable);
+    return {erNI, ct, div, divTax:dt+salTax, take:sal+div-dt-salTax};
+  }
+  function verdict(diff){
+    if(Math.abs(diff)<750) return 'Roughly <em class="it">even</em> at this level.';
+    return diff>0 ? 'A limited company could leave you about <em class="it">'+gbp(diff)+'</em> a year better off.'
+                  : 'Staying a sole trader looks about <em class="it">'+gbp(-diff)+'</em> a year better.';
+  }
+  function bind(rangeId,numId,outId,cb){
+    const r=$(rangeId), n=$(numId);
+    const run=v=>{$(outId).textContent=gbp(v);cb(v)};
+    r.addEventListener('input',()=>{n.value=(+r.value).toLocaleString('en-GB');run(+r.value)});
+    n.addEventListener('input',()=>{const v=num(n.value);if(v>0){r.value=Math.min(250000,Math.max(10000,v));run(v)}});
+    n.addEventListener('blur',()=>{n.value=num(n.value).toLocaleString('en-GB')});
+    run(num(n.value));
+  }
+  bind('hProfit','hNum','hOut',p=>{
+    const s=soleTrader(p), l=limited(p), d=l.take-s.take;
+    $('hSole').textContent=gbp(s.take); $('hLtd').textContent=gbp(l.take); $('hVerdict').innerHTML=verdict(d);
+    $('hBoxSole').classList.toggle('win',d<0); $('hBoxLtd').classList.toggle('win',d>=0);
+  });
+  bind('profit','profitNum','profitOut',p=>{
+    const s=soleTrader(p), l=limited(p), d=l.take-s.take;
+    $('soleTH').textContent=gbp(s.take); $('ltdTH').textContent=gbp(l.take);
+    $('soleIT').textContent=gbp(s.it); $('soleNI').textContent=gbp(s.c4);
+    $('erni').textContent=gbp(l.erNI); $('ct').textContent=gbp(l.ct);
+    $('divs').textContent=gbp(l.div); $('divTax').textContent=gbp(l.divTax);
+    $('sVerdict').innerHTML=verdict(d);
+    $('boxSole').classList.toggle('win',d<0); $('boxLtd').classList.toggle('win',d>=0);
+  });
+
+  /* VAT */
+  const T=90000;
+  function runVAT(){
+    const t12=num($('vat12').value), m=num($('vatM').value), f30=$('vat30').checked;
+    $('vMeter').style.width=Math.min(100,t12/T*100)+'%';
+    $('vPct').textContent=Math.round(t12/T*100)+'%';
+    const st=$('vStatus'), n=$('vNote');
+    $('vVerdict').innerHTML='<em class="it">'+gbp(t12)+'</em> of £90,000';
+    if(f30){st.className='status bad';st.textContent='Register now';n.textContent='You must register by the end of that 30-day period, and registration starts from the beginning of it.';return}
+    if(t12>T){st.className='status bad';st.textContent='Over the threshold';n.textContent='Register within 30 days of the end of the month you went over. Your registration starts from the first day of the second month after you went over.';return}
+    const growth=m-t12/12;
+    if(growth<=0){st.className='status ok';st.textContent='Not on track to cross';n.textContent='At about '+gbp(m)+' a month, you stay below the threshold. Check your rolling total every month.';return}
+    const months=Math.ceil((T-t12)/growth);
+    if(months>12){st.className='status ok';st.textContent='More than 12 months of headroom';n.textContent='Keep checking your rolling total every month.';return}
+    const d=new Date(); d.setMonth(d.getMonth()+months);
+    st.className=months<=3?'status warn':'status ok';
+    st.textContent=months<=3?'Could go over within '+months+' month'+(months>1?'s':''):'About '+months+' months of headroom';
+    n.textContent='At about '+gbp(m)+' a month, you could go over £90,000 around '+d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'.';
+  }
+  ['vat12','vatM'].forEach(id=>{const el=$(id);el.addEventListener('input',runVAT);el.addEventListener('blur',()=>{el.value=num(el.value).toLocaleString('en-GB')})});
+  $('vat30').addEventListener('change',runVAT); runVAT();
+
+  /* Payments on account */
+  function runPOA(){
+    const b=num($('poaBill').value), at80=$('poa80').checked, rows=$('payRows');
+    if(b<1000||at80){
+      $('pVerdict').innerHTML='You probably <em class="it">won\'t</em> need payments on account.';
+      rows.style.opacity=.35; $('poa1').textContent='£0'; $('poa2').textContent='£0'; return;
+    }
+    rows.style.opacity=1; $('poa1').textContent=gbp(b/2); $('poa2').textContent=gbp(b/2);
+    $('pVerdict').innerHTML='<em class="it">'+gbp(b)+'</em> paid in advance towards 2026/27.';
+  }
+  const pb=$('poaBill'); pb.addEventListener('input',runPOA); pb.addEventListener('blur',()=>{pb.value=num(pb.value).toLocaleString('en-GB')});
+  $('poa80').addEventListener('change',runPOA); runPOA();
+
+  /* Lead form (demo) */
+  $('leadForm').addEventListener('submit',e=>{e.preventDefault();$('okMsg').style.display='block';e.target.querySelector('button').disabled=true});
+  $('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+
+</html>
